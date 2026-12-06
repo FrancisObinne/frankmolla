@@ -11,6 +11,20 @@ export const buildWhatsAppUrl = (
   return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
 };
 
+const formatBrandedHeader = (
+  submissionType: "Mentee Application" | "Contact Inquiry",
+  timestamp: string
+) => [
+  "*Rafikiz Mentorship*",
+  "_Connect, Learn, and Grow_",
+  "━━━━━━━━━━━━━━━━━━━━",
+  `*${submissionType}*`,
+  "*Source:* Rafikiz Mentorship Website",
+  `*Submitted:* ${timestamp}`,
+  "━━━━━━━━━━━━━━━━━━━━",
+  "",
+];
+
 export const formatContactMessageForWhatsApp = ({
   name,
   email,
@@ -28,10 +42,7 @@ export const formatContactMessageForWhatsApp = ({
   }).format(new Date());
 
   return [
-    "*Rafikiz Mentorship — Contact Inquiry*",
-    `*Submitted:* ${timestamp}`,
-    "*Source:* Rafikiz Mentorship Website",
-    "",
+    ...formatBrandedHeader("Contact Inquiry", timestamp),
     `*Name:* ${name.trim() || "Not provided"}`,
     `*Email:* ${email.trim() || "Not provided"}`,
     `*Subject:* ${subject.trim() || "Not provided"}`,
@@ -42,9 +53,15 @@ export const formatContactMessageForWhatsApp = ({
 };
 
 const formatValue = (value: string | number | string[] | undefined) => {
-  if (Array.isArray(value)) return value.length ? value.join("\n    • ") : "Not provided";
-  if (value === undefined || (typeof value === "string" && value.trim() === "")) return "Not provided";
-  if (typeof value === "number") return `${value} ${value === 1 ? "year" : "years"}`;
+  if (Array.isArray(value)) {
+    return value.length ? value.join("\n    • ") : "Not provided";
+  }
+  if (value === undefined || (typeof value === "string" && value.trim() === "")) {
+    return "Not provided";
+  }
+  if (typeof value === "number") {
+    return `${value} ${value === 1 ? "year" : "years"}`;
+  }
   return value
     .split("-")
     .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
@@ -52,7 +69,6 @@ const formatValue = (value: string | number | string[] | undefined) => {
 };
 
 export const createWhatsAppApplication = ({
-  type,
   values,
   recipientPhone = DEFAULT_WHATSAPP_NUMBER,
 }: {
@@ -66,10 +82,7 @@ export const createWhatsAppApplication = ({
   }).format(new Date());
 
   const sections = [
-    "*Rafikiz Mentorship — Mentee Application*",
-    `*Submitted:* ${timestamp}`,
-    "*Source:* Rafikiz Mentorship Website",
-    "",
+    ...formatBrandedHeader("Mentee Application", timestamp),
     "*Grounding Information*",
     `*Full Name:* ${formatValue(values.fullName)}`,
     `*Email Address:* ${formatValue(values.email)}`,
