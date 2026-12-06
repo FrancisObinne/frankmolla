@@ -1,5 +1,9 @@
 import type { MenteeFormValues } from "@/schemas/signup";
 
+export const BRAND_NAME = "RAFIKIZ MENTORSHIP";
+export const BRAND_TAGLINE = "Connect • Learn • Grow";
+export const WEBSITE_SOURCE_LABEL = "Rafikiz Mentorship Website";
+
 export const DEFAULT_WHATSAPP_NUMBER =
   import.meta.env.VITE_WHATSAPP_RECIPIENT_PHONE || "2348076420961";
 
@@ -11,18 +15,26 @@ export const buildWhatsAppUrl = (
   return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
 };
 
-const formatBrandedHeader = (
-  submissionType: "Mentee Application" | "Contact Inquiry",
-  timestamp: string
-) => [
-  "*Rafikiz Mentorship*",
-  "_Connect, Learn, and Grow_",
+const formatTimestamp = () =>
+  new Intl.DateTimeFormat(undefined, {
+    dateStyle: "medium",
+    timeStyle: "short",
+  }).format(new Date());
+
+export const buildBrandedHeader = (submissionTitle: string) => [
+  `✦ *${BRAND_NAME}* ✦`,
+  `_${BRAND_TAGLINE}_`,
   "━━━━━━━━━━━━━━━━━━━━",
-  `*${submissionType}*`,
-  "*Source:* Rafikiz Mentorship Website",
-  `*Submitted:* ${timestamp}`,
+  `*${submissionTitle}*`,
+  `*Source:* ${WEBSITE_SOURCE_LABEL}`,
+  `*Submitted:* ${formatTimestamp()}`,
   "━━━━━━━━━━━━━━━━━━━━",
   "",
+];
+
+export const buildBrandedFooter = () => [
+  "━━━━━━━━━━━━━━━━━━━━",
+  "_Submitted directly from the Rafikiz Mentorship Website_",
 ];
 
 export const formatContactMessageForWhatsApp = ({
@@ -35,26 +47,23 @@ export const formatContactMessageForWhatsApp = ({
   email: string;
   subject: string;
   message: string;
-}) => {
-  const timestamp = new Intl.DateTimeFormat(undefined, {
-    dateStyle: "medium",
-    timeStyle: "short",
-  }).format(new Date());
-
-  return [
-    ...formatBrandedHeader("Contact Inquiry", timestamp),
+}) =>
+  [
+    ...buildBrandedHeader("New Contact Inquiry"),
+    "*Sender Details*",
     `*Name:* ${name.trim() || "Not provided"}`,
     `*Email:* ${email.trim() || "Not provided"}`,
     `*Subject:* ${subject.trim() || "Not provided"}`,
     "",
-    "*Message:*",
+    "*Message*",
     message.trim() || "Not provided",
+    "",
+    ...buildBrandedFooter(),
   ].join("\n");
-};
 
 const formatValue = (value: string | number | string[] | undefined) => {
   if (Array.isArray(value)) {
-    return value.length ? value.join("\n    • ") : "Not provided";
+    return value.length ? value.join("\n  • ") : "Not provided";
   }
   if (value === undefined || (typeof value === "string" && value.trim() === "")) {
     return "Not provided";
@@ -68,6 +77,11 @@ const formatValue = (value: string | number | string[] | undefined) => {
     .join(" ");
 };
 
+const formatSelectedAreas = (values: string[]) =>
+  values.length
+    ? values.map((area) => `  • ${area}`).join("\n")
+    : "  • Not provided";
+
 export const createWhatsAppApplication = ({
   values,
   recipientPhone = DEFAULT_WHATSAPP_NUMBER,
@@ -76,14 +90,9 @@ export const createWhatsAppApplication = ({
   values: MenteeFormValues;
   recipientPhone?: string;
 }) => {
-  const timestamp = new Intl.DateTimeFormat(undefined, {
-    dateStyle: "medium",
-    timeStyle: "short",
-  }).format(new Date());
-
   const sections = [
-    ...formatBrandedHeader("Mentee Application", timestamp),
-    "*Grounding Information*",
+    ...buildBrandedHeader("New Mentee Application"),
+    "*1. Grounding Information*",
     `*Full Name:* ${formatValue(values.fullName)}`,
     `*Email Address:* ${formatValue(values.email)}`,
     `*Role / Title:* ${formatValue(values.roleTitle)}`,
@@ -91,20 +100,22 @@ export const createWhatsAppApplication = ({
     `*Region of Operation:* ${formatValue(values.regionOfOperation)}`,
     `*Years in Leadership:* ${formatValue(values.yearsInLeadership)}`,
     "",
-    "*Areas of Mentorship Interest*",
-    `*Areas of Interest:*
-    • ${formatValue(values.areasOfInterest)}`,
+    "*2. Areas of Mentorship Interest*",
+    "*Selected Areas:*",
+    formatSelectedAreas(values.areasOfInterest),
     `*Other Area:* ${formatValue(values.otherArea)}`,
     "",
-    "*Self-Reflection*",
+    "*3. Self-Reflection*",
     `*Current Leadership Challenge:* ${formatValue(values.currentChallenge)}`,
     `*Feeling Stretched:* ${formatValue(values.feelingStretched)}`,
     `*Support Needed:* ${formatValue(values.supportNeeded)}`,
     "",
-    "*Mentorship Preferences*",
+    "*4. Mentorship Preferences*",
     `*Mentorship Format:* ${formatValue(values.mentorshipFormat)}`,
     `*Preferred Cadence:* ${formatValue(values.cadence)}`,
     `*Preferred Delivery:* ${formatValue(values.delivery)}`,
+    "",
+    ...buildBrandedFooter(),
   ];
 
   const message = sections.join("\n");
