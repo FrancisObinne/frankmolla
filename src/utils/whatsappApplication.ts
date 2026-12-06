@@ -30,6 +30,7 @@ export const formatContactMessageForWhatsApp = ({
   return [
     "*Rafikiz Mentorship — Contact Inquiry*",
     `*Submitted:* ${timestamp}`,
+    "*Source:* Rafikiz Mentorship Website",
     "",
     `*Name:* ${name.trim() || "Not provided"}`,
     `*Email:* ${email.trim() || "Not provided"}`,
@@ -65,8 +66,9 @@ export const createWhatsAppApplication = ({
   }).format(new Date());
 
   const sections = [
-    `*Rafikiz Mentorship — ${type === "mentee" ? "Mentee" : "Mentor"} Application*`,
+    "*Rafikiz Mentorship — Mentee Application*",
     `*Submitted:* ${timestamp}`,
+    "*Source:* Rafikiz Mentorship Website",
     "",
     "*Grounding Information*",
     `*Full Name:* ${formatValue(values.fullName)}`,
