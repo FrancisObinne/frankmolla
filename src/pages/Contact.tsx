@@ -277,6 +277,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { Mail, MessageSquare, HelpCircle, Loader2, Sparkles, ArrowRight } from "lucide-react";
 import { useContactFormMutation } from "@/hooks/useContactFormMutation";
+import { buildWhatsAppUrl, formatContactMessageForWhatsApp } from "@/utils/whatsappApplication";
 
 const Contact = () => {
   const { toast } = useToast();
@@ -289,6 +290,7 @@ const Contact = () => {
     subject: "",
     message: "",
   });
+  const [whatsAppUrl, setWhatsAppUrl] = useState<string | null>(null);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -302,21 +304,25 @@ const Contact = () => {
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
+    const whatsappMessage = formatContactMessageForWhatsApp(formData);
+    const preparedWhatsAppUrl = buildWhatsAppUrl(whatsappMessage);
+    setWhatsAppUrl(preparedWhatsAppUrl);
+    window.open(preparedWhatsAppUrl, "_blank", "noopener,noreferrer");
+
     mutate(formData, {
       onSuccess: () => {
         toast({
-          title: "Message Sent! 🎉",
-          description:
-            "Thank you for reaching out. We'll get back to you within 24 hours.",
+          title: "Message prepared for WhatsApp",
+          description: "Send the prepared inquiry in WhatsApp. Your contact details were also recorded.",
         });
         setFormData({ name: "", email: "", subject: "", message: "" });
       },
       onError: (error) => {
         console.error("Contact Form Submission Error:", error);
         toast({
-          title: "Submission Failed",
+          title: "WhatsApp message is ready",
           description:
-            "There was an error sending your message. Please try again or email us directly.",
+            "We couldn't record your inquiry, but you can still send it using the WhatsApp link below.",
           variant: "destructive",
         });
       },
@@ -505,6 +511,16 @@ const Contact = () => {
                       )}
                     </Button>
                   </form>
+                  {whatsAppUrl && (
+                    <div className="mt-5 rounded-2xl border border-primary/20 bg-primary/5 p-4 text-sm text-slate-700">
+                      <p className="mb-3">Your inquiry is formatted and ready to send in WhatsApp.</p>
+                      <Button asChild variant="outline" className="rounded-full">
+                        <a href={whatsAppUrl} target="_blank" rel="noopener noreferrer">
+                          Open WhatsApp <ArrowRight className="ml-2 h-4 w-4" />
+                        </a>
+                      </Button>
+                    </div>
+                  )}
                 </CardContent>
               </Card>
 

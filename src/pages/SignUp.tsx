@@ -764,6 +764,7 @@ import {
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { UserPlus, Sparkles } from "lucide-react";
+import { createWhatsAppApplication } from "@/utils/whatsappApplication";
 
 // Unused gallery asset for SignUp Hero background
 import heroBg from "@/assets/gallery_14.jpg";
@@ -777,6 +778,7 @@ const SignUp = () => {
   const [userType, setUserType] = useState<"mentor" | "mentee">(
     initialType === "mentor" ? "mentor" : "mentee"
   );
+  const [whatsAppFallbackUrl, setWhatsAppFallbackUrl] = useState<string | null>(null);
 
   const { mutate: signUp, isPending: isSubmitting } = useSignUp();
 
@@ -784,6 +786,27 @@ const SignUp = () => {
   const handleApplicationSubmit = (
     values: MenteeFormValues | MentorFormValues
   ) => {
+    if (userType === "mentee") {
+      const application = createWhatsAppApplication({
+        type: "mentee",
+        values: values as MenteeFormValues,
+      });
+      const whatsAppWindow = window.open(application.url, "_blank");
+
+      if (whatsAppWindow) {
+        whatsAppWindow.opener = null;
+        setWhatsAppFallbackUrl(null);
+      } else {
+        setWhatsAppFallbackUrl(application.url);
+      }
+
+      toast({
+        title: "Application ready for WhatsApp",
+        description: "Your answers have been formatted. Send the prepared message in WhatsApp to complete your application.",
+      });
+      return;
+    }
+
     signUp(
       { payload: values, type: userType },
       {
@@ -880,6 +903,16 @@ const SignUp = () => {
               </CardHeader>
 
               <CardContent className="p-6 sm:p-8 pt-2">
+                {whatsAppFallbackUrl && userType === "mentee" && (
+                  <div className="mb-6 rounded-xl border border-primary/20 bg-primary/5 p-4 text-sm text-slate-700">
+                    <p className="mb-3">Your application is ready. If WhatsApp did not open, use this button to continue.</p>
+                    <Button asChild>
+                      <a href={whatsAppFallbackUrl} target="_blank" rel="noopener noreferrer">
+                        Open WhatsApp
+                      </a>
+                    </Button>
+                  </div>
+                )}
                 {userType === "mentee" ? (
                   <MenteeForm
                     onSubmit={handleApplicationSubmit}
