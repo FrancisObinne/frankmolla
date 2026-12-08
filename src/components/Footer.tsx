@@ -129,10 +129,14 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="border-t border-border mt-8 pt-8 text-center">
-          <p className="text-text-light text-sm">
-            © {new Date().getFullYear()} Rafikiz Mentorship. All rights reserved.
-          </p>
+        <div className="border-t border-border mt-8 pt-8">
+          <div className="flex flex-col items-center gap-2 text-center text-text-light text-sm sm:flex-row sm:justify-center sm:gap-3">
+            <span>© 2026 Rafikiz Mentorship. All rights reserved.</span>
+            <span aria-hidden="true" className="hidden text-border sm:inline">•</span>
+            <span>
+              Powered by <span className="font-semibold">SAUTIFOX Technologies</span>
+            </span>
+          </div>
         </div>
       </div>
     </footer>
