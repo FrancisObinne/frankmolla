@@ -965,16 +965,40 @@ const homeTestimonials = [
     program: "Career Development",
   },
   {
-    quote: "Mentorship here isn't just about professional checkboxes—it's about human connection. The insights I gained helped me achieve a sustainable work-life balance while excelling in my creative career.",
+    quote: "In my one-on-one sessions, Rafiki helped me connect my creative ambitions with a healthier work-life balance. His thoughtful questions gave me a clearer way to make decisions about my career.",
     author: "Zainab Aliyu",
     role: "Product Designer & Illustrator",
     program: "Creative Skills",
   },
   {
-    quote: "Personal growth is often overlooked in professional spaces. Rafikiz Mentorship created a safe sanctuary where I could build emotional intelligence and authentic confidence.",
+    quote: "Rafiki’s one-on-one guidance helped me build emotional intelligence and speak with more confidence at work. I now approach challenging conversations with greater calm and clarity.",
     author: "Blessing Eze",
     role: "Marketing Specialist",
     program: "Personal Growth",
+  },
+  {
+    quote: "Rafiki helped me prepare for the shift from managing a department to leading at the executive level. Our one-on-one conversations sharpened how I communicate priorities and make decisions across the business.",
+    author: "Nneka Ibe",
+    role: "Operations Manager",
+    program: "Executive Leadership",
+  },
+  {
+    quote: "As my company grew, Rafiki’s direct guidance helped me get clear about what to delegate and how to keep my leadership team aligned. I left each conversation with practical questions and next steps for the business.",
+    author: "Tunde Afolayan",
+    role: "Founder & CEO",
+    program: "Business Growth",
+  },
+  {
+    quote: "Rafiki’s one-on-one mentorship helped me move from solving every technical problem myself to setting direction for the whole engineering group. I’m more confident connecting technical decisions to our wider product goals.",
+    author: "Amara Nwosu",
+    role: "Engineering Lead",
+    program: "Strategic Leadership",
+  },
+  {
+    quote: "Rafiki helped me recognize my strengths and turn a vague career goal into a plan I could act on. His direct encouragement gave me the confidence to contribute ideas and pursue a role with more responsibility.",
+    author: "Kelechi Okoye",
+    role: "Early-Career Analyst",
+    program: "Career Direction",
   },
 ];
 
@@ -1426,7 +1450,7 @@ const Home = () => {
               A little guidance can change everything.
             </h2>
             <p className="mx-auto max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-lg">
-              Hear how thoughtful mentorship helps people find clarity, confidence, and their next step.
+              Hear how one-on-one guidance from Rafiki helps mentees find clarity, confidence, and their next step.
             </p>
           </div>
 
