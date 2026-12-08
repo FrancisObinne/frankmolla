@@ -230,7 +230,7 @@
 //                   {
 //                     question: "How long does mentorship last?",
 //                     answer:
-//                       "Most mentorship relationships last 3-6 months, but the duration is flexible based on your goals and needs.",
+//                       "Most mentorship relationships last 3-6 sessions, but the duration is flexible based on your goals and needs.",
 //                   },
 //                   {
 //                     question: "Can I be both a mentor and mentee?",
@@ -539,7 +539,7 @@ const Contact = () => {
                   {
                     question: "How long does mentorship last?",
                     answer:
-                      "Most mentorship relationships last 3-6 months, but the duration is flexible based on your goals and needs.",
+                      "Most mentorship relationships last 3-6 sessions, but the duration is flexible based on your goals and needs.",
                   },
                   {
                     question: "Who will mentor me?",
