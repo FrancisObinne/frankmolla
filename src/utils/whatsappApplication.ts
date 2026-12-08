@@ -5,7 +5,7 @@ export const BRAND_TAGLINE = "Connect • Learn • Grow";
 export const WEBSITE_SOURCE_LABEL = "Rafikiz Mentorship Website";
 
 export const DEFAULT_WHATSAPP_NUMBER =
-  import.meta.env.VITE_WHATSAPP_RECIPIENT_PHONE || "2348076420961";
+  import.meta.env.VITE_WHATSAPP_RECIPIENT_PHONE || "254726777666";
 
 export const buildWhatsAppUrl = (
   message: string,
