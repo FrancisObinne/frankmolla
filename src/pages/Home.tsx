@@ -1164,7 +1164,7 @@ const Home = () => {
             <div className="pt-6 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs font-medium text-slate-500 border-t border-slate-200/80">
               <div className="flex items-center gap-2">
                 <ShieldCheck size={16} className="text-primary" />
-                <span>Verified Professionals</span>
+                <span>Verified Professional</span>
               </div>
               <div className="flex items-center gap-2">
                 <Compass size={16} className="text-primary" />
@@ -1260,7 +1260,7 @@ const Home = () => {
               {
                 icon: Sparkles,
                 title: "Proven Results",
-                description: "Join thousands of mentees who have achieved their goals through our structured program.",
+                description: "Join hundreds of mentees who have achieved their goals through our structured program.",
                 badgeColor: "bg-purple-50 text-purple-600 border-purple-200",
               },
             ].map((feature, index) => (
@@ -1309,7 +1309,7 @@ const Home = () => {
                   Building the future, together.
                 </h4>
               </div>
-              <div className="hidden md:block h-[1px] flex-grow mx-12 bg-white/40" />
+              {/* <div className="hidden md:block h-[1px] flex-grow mx-12 bg-white/40" /> */}
             </div>
           </div>
         </div>
