@@ -1134,7 +1134,7 @@ const HowItWorks = () => {
     {
       icon: UserPlus,
       title: "Sign Up",
-      description: "Create your profile in minutes. Tell us about your goals, interests, and what you're looking for in a mentor or mentee.",
+      description: "Complete your application in minutes. Tell Rafiki about your goals, interests, and the guidance you are looking for.",
       color: "bg-blue-50 text-blue-600 border-blue-200",
       visualTitle: "A clear starting point",
       visualItems: ["Your goals", "Your experience", "What you need"],
@@ -1142,8 +1142,8 @@ const HowItWorks = () => {
     },
     {
       icon: Search,
-      title: "Get Matched",
-      description: "Our intelligent matching system connects you with mentors or mentees who align with your goals, experience, and aspirations.",
+      title: "Meet Rafiki",
+      description: "Begin direct, one-on-one mentorship with Rafiki, aligned with your goals, experience, and aspirations.",
       color: "bg-primary/10 text-primary border-primary/20",
       visualTitle: "A connection that fits",
       visualItems: ["Shared goals", "Relevant experience", "A strong fit"],
@@ -1152,7 +1152,7 @@ const HowItWorks = () => {
     {
       icon: MessageCircle,
       title: "Connect & Meet",
-      description: "Start your mentorship journey with an introductory session. Set goals, establish expectations, and build rapport.",
+      description: "Start with a one-on-one conversation with Rafiki. Set goals, establish expectations, and build rapport.",
       color: "bg-purple-50 text-purple-600 border-purple-200",
       visualTitle: "A conversation with purpose",
       visualItems: ["Share openly", "Set a direction", "Build trust"],
@@ -1160,7 +1160,7 @@ const HowItWorks = () => {
     },
     {
       icon: TrendingUp,
-      title: "Grow Together",
+      title: "Grow with Rafiki",
       description: "Engage in regular mentorship sessions. Track progress, overcome challenges, and celebrate achievements along the way.",
       color: "bg-emerald-50 text-emerald-600 border-emerald-200",
       visualTitle: "Progress you can carry forward",
@@ -1171,7 +1171,7 @@ const HowItWorks = () => {
 
   const benefits = {
     mentees: [
-      "Gain insights from experienced professionals",
+      "Gain insights from Rafiki’s executive experience",
       "Accelerate your career or personal growth",
       "Build confidence and develop new skills",
       "Expand your professional network",
@@ -1231,7 +1231,7 @@ const HowItWorks = () => {
             </h1>
             
             <p className="text-base sm:text-xl text-slate-200 leading-relaxed font-normal max-w-2xl mx-auto">
-              Your journey to meaningful mentorship starts here. Four simple steps to transform your future.
+              Your one-on-one mentorship journey with Rafiki starts here. Four simple steps to move forward.
             </p>
           </div>
         </div>
@@ -1344,7 +1344,7 @@ const HowItWorks = () => {
                 number: "02",
                 title: "Start with your context",
                 description: "Share what you’ve tried, where you feel stuck, and the kind of support that works for you.",
-                prompt: "What should your mentor know?",
+                prompt: "What should Rafiki know?",
               },
               {
                 number: "03",
@@ -1367,7 +1367,7 @@ const HowItWorks = () => {
 
           <p className="mx-auto mt-6 flex max-w-2xl items-center justify-center gap-2 text-center text-xs font-medium leading-relaxed text-slate-500 sm:mt-8 sm:text-sm">
             <CheckCircle size={16} className="shrink-0 text-emerald-500" aria-hidden="true" />
-            Your mentor is there to meet you where you are; the conversation can evolve as you do.
+            Rafiki meets you where you are; the conversation can evolve as you do.
           </p>
         </div>
       </section>
@@ -1413,7 +1413,7 @@ const HowItWorks = () => {
             Ready to Get Started?
           </h2>
           <p className="text-slate-300 text-base sm:text-xl mb-8 sm:mb-12 max-w-2xl mx-auto leading-relaxed">
-            Join thousands of professionals already benefiting from meaningful mentorship connections.
+            Get direct, one-on-one guidance from Rafiki to move toward your goals with confidence.
           </p>
           <div className="flex justify-center w-full px-2">
             <Link to="/signup" className="w-full sm:w-auto">

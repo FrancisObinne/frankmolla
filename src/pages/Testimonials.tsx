@@ -179,14 +179,14 @@ const Testimonials = () => {
 
   const testimonials = [
     {
-      quote: "Rafikiz Mentorship transformed my approach to leadership. Having a mentor who understood the nuances of my industry gave me the clarity I needed to scale my team and secure our next round of funding.",
+      quote: "Rafiki’s guidance transformed my approach to leadership. His perspective helped me find the clarity I needed to scale my team and secure our next round of funding.",
       author: "Amina Bello",
       role: "Tech Founder & CEO",
       program: "Entrepreneurship Track",
       rating: 5
     },
     {
-      quote: "The guidance I received on career planning was invaluable. My mentor helped me navigate a complex job transition with confidence and poise. I landed my dream role within two months of joining.",
+      quote: "Rafiki’s guidance on career planning was invaluable. He helped me navigate a complex job transition with confidence and poise. I landed my dream role within two months.",
       author: "Chinedu Okafor",
       role: "Senior Software Engineer",
       program: "Career Development",
@@ -200,14 +200,14 @@ const Testimonials = () => {
       rating: 5
     },
     {
-      quote: "As someone preparing for executive leadership, having a seasoned veteran to bounce ideas off of changed everything. The relational design framework I learned here is something I use every single day.",
+      quote: "As someone preparing for executive leadership, talking through ideas with Rafiki changed everything. The relational design framework I learned here is something I use every single day.",
       author: "David Adeleke",
       role: "Operations Director",
       program: "Networking & Connections",
       rating: 5
     },
     {
-      quote: "The academic and research mentorship I experienced was phenomenal. My mentor provided structured study strategies and graduate school prep that made all the difference in my applications.",
+      quote: "The academic and research guidance I received from Rafiki was phenomenal. He provided structured study strategies and graduate school preparation that made a difference in my applications.",
       author: "Oluwaseun Adebayo",
       role: "Graduate Researcher",
       program: "Academic Mentorship",
@@ -350,7 +350,7 @@ const Testimonials = () => {
             Ready to Write Your Own Success Story?
           </h2>
           <p className="text-slate-300 text-base sm:text-xl mb-8 sm:mb-12 max-w-2xl mx-auto leading-relaxed">
-            Join Rafikiz Mentorship today and connect with mentors who will champion your ambition.
+            Join Rafikiz Mentorship for direct, one-on-one guidance from Rafiki as you pursue your ambition.
           </p>
           <div className="flex justify-center w-full px-2">
             <Link to="/signup" className="w-full sm:w-auto">

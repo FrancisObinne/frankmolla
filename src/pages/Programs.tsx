@@ -182,7 +182,7 @@ const Programs = () => {
     {
       icon: Briefcase,
       title: "Career Development",
-      description: "Navigate your career path with guidance from industry professionals. Get advice on career transitions, promotions, and professional growth.",
+      description: "Navigate your career path with Rafiki’s executive guidance on transitions, promotions, and professional growth.",
       areas: ["Career planning", "Interview preparation", "Skill development", "Leadership coaching"],
       category: "Career",
       badgeColor: "bg-blue-50 text-blue-600 border-blue-200"
@@ -190,7 +190,7 @@ const Programs = () => {
     {
       icon: Rocket,
       title: "Entrepreneurship",
-      description: "Launch and grow your business with mentors who have been there. Learn from successful entrepreneurs about strategy, funding, and scaling.",
+      description: "Launch and grow your business with Rafiki’s guidance on strategy, funding, and scaling.",
       areas: ["Business planning", "Fundraising", "Product development", "Market strategy"],
       category: "Business",
       badgeColor: "bg-primary/10 text-primary border-primary/20"
@@ -198,7 +198,7 @@ const Programs = () => {
     {
       icon: GraduationCap,
       title: "Academic Mentorship",
-      description: "Excel in your academic journey with guidance from experienced educators and professionals in your field of study.",
+      description: "Excel in your academic journey with personalized guidance from Rafiki on study and career goals.",
       areas: ["Study strategies", "Research guidance", "Career planning", "Graduate school prep"],
       category: "Learning",
       badgeColor: "bg-purple-50 text-purple-600 border-purple-200"
@@ -206,7 +206,7 @@ const Programs = () => {
     {
       icon: Palette,
       title: "Creative Skills",
-      description: "Develop your creative talents with mentorship from established artists, designers, and creative professionals.",
+      description: "Develop your creative talents with Rafiki’s one-on-one guidance and practical perspective.",
       areas: ["Portfolio development", "Creative techniques", "Industry insights", "Freelancing advice"],
       category: "Creative skills",
       badgeColor: "bg-amber-50 text-amber-600 border-amber-200"
@@ -214,7 +214,7 @@ const Programs = () => {
     {
       icon: Heart,
       title: "Personal Growth",
-      description: "Build confidence, develop emotional intelligence, and achieve work-life balance with personal development mentors.",
+      description: "Build confidence, develop emotional intelligence, and work toward balance with Rafiki’s personal guidance.",
       areas: ["Self-confidence", "Communication skills", "Work-life balance", "Goal setting"],
       category: "Personal growth",
       badgeColor: "bg-emerald-50 text-emerald-600 border-emerald-200"
@@ -289,7 +289,7 @@ const Programs = () => {
             </h1>
             
             <p className="text-base sm:text-xl text-slate-200 leading-relaxed font-normal max-w-2xl mx-auto">
-              Find the perfect mentorship program tailored to your goals and aspirations.
+              Explore focused pathways for one-on-one guidance from Rafiki, tailored to your goals and aspirations.
             </p>
           </div>
         </div>
@@ -420,7 +420,7 @@ const Programs = () => {
               },
               {
                 title: "Industry Insights",
-                description: "Learn from mentors with real-world experience in your field of interest."
+                description: "Learn from Rafiki’s real-world experience in your field of interest."
               },
               {
                 title: "Skill Development",
@@ -458,7 +458,7 @@ const Programs = () => {
             Find Your Perfect Program
           </h2>
           <p className="text-slate-300 text-base sm:text-xl mb-8 sm:mb-12 max-w-2xl mx-auto leading-relaxed">
-            No matter where you are in your journey, we have a mentorship program designed to help you succeed.
+            Whatever your goal, Rafiki can shape a one-on-one mentorship path to help you succeed.
           </p>
           <div className="flex justify-center w-full px-2">
             <Link to="/signup" className="w-full sm:w-auto">

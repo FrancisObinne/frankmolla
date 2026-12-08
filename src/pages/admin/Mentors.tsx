@@ -370,7 +370,7 @@ const Mentors = () => {
       <div className="flex items-center justify-center min-h-screen">
         <Loader2 className="h-8 w-8 animate-spin text-primary mr-2" />
         <span className="text-lg">
-          {authLoading ? "Checking permissions..." : "Loading mentors data..."}
+          {authLoading ? "Checking permissions..." : "Loading Rafiki’s profile..."}
         </span>
       </div>
     );
@@ -380,7 +380,7 @@ const Mentors = () => {
     return (
       <div className="container mx-auto p-8">
         <div className="text-red-600 p-4 border border-red-300 rounded-lg">
-          **Error loading mentors:** {dataError.message}
+          **Error loading Rafiki’s profile:** {dataError.message}
         </div>
       </div>
     );
@@ -399,7 +399,7 @@ const Mentors = () => {
                 <ArrowLeft className="h-4 w-4 mr-2" />
                 Back
               </Button>
-              <h1 className="text-2xl font-bold">Manage Mentors</h1>
+              <h1 className="text-2xl font-bold">Rafiki’s Mentor Profile</h1>
             </div>
             <Button
               onClick={exportToCSV}
@@ -419,7 +419,7 @@ const Mentors = () => {
       <main className="container mx-auto px-4 py-8">
         <Card>
           <CardHeader>
-            <CardTitle>All Mentors ({mentors?.length || 0})</CardTitle>
+            <CardTitle>Rafiki’s Profile ({mentors?.length || 0})</CardTitle>
           </CardHeader>
           <CardContent>
             <Table>
@@ -484,7 +484,7 @@ const Mentors = () => {
                       colSpan={7}
                       className="text-center py-8 text-muted-foreground"
                     >
-                      No mentors have been registered yet.
+                      Rafiki’s mentor profile is not available.
                     </TableCell>
                   </TableRow>
                 )}

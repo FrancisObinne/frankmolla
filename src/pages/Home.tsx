@@ -953,13 +953,13 @@ const mentorshipAreas = [
 
 const homeTestimonials = [
   {
-    quote: "Rafikiz Mentorship transformed my approach to leadership. Having a mentor who understood the nuances of my industry gave me the clarity I needed to scale my team and secure our next round of funding.",
+    quote: "Rafiki’s guidance transformed my approach to leadership. His perspective helped me find the clarity I needed to scale my team and secure our next round of funding.",
     author: "Amina Bello",
     role: "Tech Founder & CEO",
     program: "Entrepreneurship Track",
   },
   {
-    quote: "The guidance I received on career planning was invaluable. My mentor helped me navigate a complex job transition with confidence and poise. I landed my dream role within two months of joining.",
+    quote: "Rafiki’s guidance on career planning was invaluable. He helped me navigate a complex job transition with confidence and poise. I landed my dream role within two months.",
     author: "Chinedu Okafor",
     role: "Senior Software Engineer",
     program: "Career Development",
@@ -981,19 +981,19 @@ const homeTestimonials = [
 const homeFaqs = [
   {
     question: "What is Rafikiz Mentorship?",
-    answer: "Rafikiz Mentorship brings people seeking guidance together with experienced professionals who want to share what they know. The aim is thoughtful, personal support that helps you move forward.",
+    answer: "Rafikiz Mentorship offers direct, one-on-one guidance from founder and sole mentor Rafiki (Mr. Frank), tailored to help you move forward.",
   },
   {
     question: "How do I get started?",
-    answer: "Choose whether you are applying as a mentee or mentor, then complete the relevant signup questionnaire. Share your goals, interests, and experience so we can understand what you are looking for.",
+    answer: "Complete the mentee application and share your goals, interests, and experience so Rafiki can understand the guidance you are looking for.",
   },
   {
-    question: "What can I talk about with a mentor?",
-    answer: "You can bring questions about career planning, leadership, skill development, a career transition, or personal growth. It helps to arrive with a goal or a challenge you would like to work through.",
+    question: "What can I talk about with Rafiki?",
+    answer: "Bring questions about career planning, leadership, skill development, a career transition, or personal growth. It helps to arrive with a goal or challenge you would like to work through together.",
   },
   {
     question: "What happens after I submit my application?",
-    answer: "The Rafikiz team will review your application and be in touch soon. If you are applying as a mentee, include enough detail about your goals and interests to help us understand the guidance you need.",
+    answer: "Rafiki will review your application and be in touch soon. Include details about your goals and interests to help him understand the guidance you need.",
   },
   {
     question: "How does a mentorship get started?",
@@ -1015,7 +1015,7 @@ const mentorshipJourney = [
   {
     step: "02",
     title: "Connect with experience",
-    description: "Learn with a mentor who can offer a fresh, informed perspective.",
+    description: "Learn directly with Rafiki, who offers an experienced perspective tailored to your goals.",
     icon: MessageCircle,
   },
   {
@@ -1036,7 +1036,7 @@ const mentorshipMilestones = [
   {
     label: "Make a plan",
     title: "Turn your goal into a path.",
-    description: "Use your mentor’s perspective to identify useful next steps and priorities.",
+    description: "Use Rafiki’s perspective to identify useful next steps and priorities.",
     icon: Compass,
   },
   {
@@ -1149,7 +1149,7 @@ const Home = () => {
             </h1>
             
             <p className="text-lg sm:text-xl text-slate-600 max-w-2xl leading-relaxed mx-auto lg:mx-0 font-normal">
-              Connect with world-class mentors who transform ambition into excellence through structured, meaningful guidance.
+              Connect directly with Rafiki, who transforms ambition into excellence through structured, meaningful guidance.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">
@@ -1168,7 +1168,7 @@ const Home = () => {
               </div>
               <div className="flex items-center gap-2">
                 <Compass size={16} className="text-primary" />
-                <span>Tailored Matching</span>
+                <span>Tailored Guidance</span>
               </div>
               <div className="flex items-center gap-2">
                 <Zap size={16} className="text-primary" />
@@ -1196,7 +1196,7 @@ const Home = () => {
                   <CheckCircle2 size={26} />
                 </div>
                 <div>
-                  <p className="text-sm font-bold text-slate-900 tracking-wide">Verified Mentors</p>
+                  <p className="text-sm font-bold text-slate-900 tracking-wide">Verified Mentor</p>
                   <p className="text-xs text-slate-500 mt-0.5">100% Manual Vetting</p>
                 </div>
               </div>
@@ -1247,14 +1247,14 @@ const Home = () => {
             {[
               {
                 icon: Users,
-                title: "Expert Mentors",
-                description: "Connect with experienced professionals who are passionate about sharing their knowledge.",
+                title: "Guidance from Rafiki",
+                description: "Learn directly from Mr. Frank through dedicated, one-on-one guidance shaped around your goals.",
                 badgeColor: "bg-blue-50 text-blue-600 border-blue-200",
               },
               {
                 icon: Target,
-                title: "Personalized Matching",
-                description: "Our intelligent matching system pairs you with mentors who align with your exact goals.",
+                title: "Tailored 1-on-1 Guidance",
+                description: "Receive dedicated, personalized mentorship directly from Rafiki, tailored to your specific leadership and career goals.",
                 badgeColor: "bg-primary/10 text-primary border-primary/20",
               },
               {
@@ -1331,7 +1331,7 @@ const Home = () => {
               </h3>
             </div>
             <p className="text-slate-600 max-w-md text-base leading-relaxed">
-              Real moments of breakthroughs, collaborative mentoring sessions, and profound connections captured live.
+              Moments of insight and progress from one-on-one mentorship with Rafiki.
             </p>
           </div>
 
@@ -1559,12 +1559,8 @@ const Home = () => {
           <p className="mt-8 text-center text-sm text-slate-500 sm:mt-10 sm:text-base">
             Ready to begin?{" "}
             <Link to="/signup?type=mentee" className="font-semibold text-primary underline-offset-4 hover:underline">
-              Find your mentor
+              Connect with Rafiki
             </Link>
-            {/* <span className="mx-2 text-slate-300">or</span>
-            <Link to="/signup?type=mentor" className="font-semibold text-primary underline-offset-4 hover:underline">
-              become a mentor
-            </Link> */}
             .
           </p>
         </div>
@@ -1580,10 +1576,10 @@ const Home = () => {
               Guidance for what’s next
             </span>
             <h2 className="mt-5 text-3xl font-extrabold leading-tight tracking-tight text-slate-900 sm:mt-6 sm:text-5xl">
-              At your fingertips: <span className="text-primary">a mentor in your corner.</span>
+              At your fingertips: <span className="text-primary">Rafiki in your corner.</span>
             </h2>
             <p className="mt-5 text-base leading-relaxed text-slate-600 sm:mt-6 sm:text-lg">
-              Starting a new career, building a venture, or learning in-demand skills? Connect with an experienced mentor for thoughtful advice and practical guidance shaped around your goals.
+              Starting a new career, building a venture, or learning in-demand skills? Connect directly with Rafiki for thoughtful advice and practical guidance shaped around your goals.
             </p>
             <p className="mt-3 text-base leading-relaxed text-slate-600 sm:text-lg">
               Bring your ambition. Find a clearer path forward, one conversation at a time.
@@ -1761,7 +1757,7 @@ const Home = () => {
             <p className="text-sm font-medium text-slate-600 sm:text-base">Wherever you want to grow, a meaningful first step starts with a conversation.</p>
             <Link to="/signup?type=mentee" className="mt-1 w-full sm:w-auto">
               <Button size="lg" className="h-12 w-full rounded-full bg-primary px-8 font-semibold text-white shadow-lg shadow-primary/20 transition hover:bg-primary/90 sm:w-auto">
-                Start as a mentee
+                Connect to Rafiki
                 <ArrowRight className="ml-2" size={19} />
               </Button>
             </Link>

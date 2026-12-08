@@ -16,7 +16,7 @@ const Footer = () => {
               className="h-8 w-auto mb-2" // h-8 matches the size used in the navigation
             />
             <p className="text-text-body text-sm">
-              Empowering growth through meaningful mentorship connections.
+              Empowering growth through direct, one-on-one guidance from Rafiki.
             </p>
             <div className="flex space-x-4">
               <a
@@ -122,7 +122,7 @@ const Footer = () => {
                   to="/signup"
                   className="text-text-body hover:text-primary transition-colors text-sm"
                 >
-                  Find a Mentor
+                  Connect with Rafiki
                 </Link>
               </li>
             </ul>

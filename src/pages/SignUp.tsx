@@ -744,14 +744,13 @@
 // export default SignUp;
 
 import { useState } from "react";
-import { useSearchParams, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { useToast } from "@/hooks/use-toast";
 import { useSignUp } from "@/hooks/useAuthMutations";
 import { MentorFormValues, MenteeFormValues } from "@/schemas/signup";
 
 // Import form components
 import { MenteeForm } from "@/components/forms/MenteeForm";
-import { MentorForm } from "@/components/forms/MentorForm";
 
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
@@ -770,14 +769,10 @@ import { createWhatsAppApplication } from "@/utils/whatsappApplication";
 import heroBg from "@/assets/gallery_14.jpg";
 
 const SignUp = () => {
-  const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const { toast } = useToast();
 
-  const initialType = searchParams.get("type") || "mentee";
-  const [userType, setUserType] = useState<"mentor" | "mentee">(
-    initialType === "mentor" ? "mentor" : "mentee"
-  );
+  const [userType, setUserType] = useState<"mentor" | "mentee">("mentee");
   const [whatsAppFallbackUrl, setWhatsAppFallbackUrl] = useState<string | null>(null);
 
   const { mutate: signUp, isPending: isSubmitting } = useSignUp();
@@ -857,7 +852,7 @@ const SignUp = () => {
             </h1>
             
             <p className="text-base sm:text-xl text-slate-200 leading-relaxed font-normal max-w-2xl mx-auto">
-              Start your mentorship journey today. Connect, learn, and grow.
+              Apply for direct, one-on-one guidance from Rafiki (Mr. Frank).
             </p>
           </div>
         </div>
@@ -893,12 +888,12 @@ const SignUp = () => {
                 <CardTitle className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
                   {userType === "mentee"
                     ? "Executive Mentorship Interest Questionnaire"
-                    : "Mentor Application"}
+                    : "Connect with Rafiki"}
                 </CardTitle>
                 <CardDescription className="text-slate-600 text-sm sm:text-base leading-relaxed mt-1">
                   {userType === "mentee"
                     ? "Purpose: To help us understand which areas of growth and support matter most to you right now."
-                    : "Share your experience and how you'd like to help others grow."}
+                    : "Share your goals so Rafiki can tailor his guidance to your needs."}
                 </CardDescription>
               </CardHeader>
 
@@ -919,7 +914,7 @@ const SignUp = () => {
                     isSubmitting={isSubmitting}
                   />
                 ) : (
-                  <MentorForm
+                  <MenteeForm
                     onSubmit={handleApplicationSubmit}
                     isSubmitting={isSubmitting}
                   />

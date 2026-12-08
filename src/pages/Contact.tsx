@@ -542,9 +542,9 @@ const Contact = () => {
                       "Most mentorship relationships last 3-6 months, but the duration is flexible based on your goals and needs.",
                   },
                   {
-                    question: "Can I be both a mentor and mentee?",
+                    question: "Who will mentor me?",
                     answer:
-                      "Absolutely! Many of our members participate in both roles, learning in one area while sharing expertise in another.",
+                      "Rafiki (Mr. Frank), the founder and sole mentor, provides direct one-on-one guidance tailored to your goals.",
                   },
                 ].map((faq, index) => (
                   <Card key={index} className="border border-slate-200/90 bg-slate-50/70 rounded-[1.8rem] shadow-sm">

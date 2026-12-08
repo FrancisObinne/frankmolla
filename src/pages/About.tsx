@@ -979,8 +979,8 @@ const About = () => {
             <p className="text-slate-600 text-lg leading-relaxed font-normal">
               At Rafikiz Mentorship, we're more than just a platform—we're a community
               dedicated to fostering growth, learning, and meaningful
-              relationships. Every day, our team works tirelessly to ensure that
-              our mentors and mentees have the best possible experience.
+              relationships. Rafiki works tirelessly to ensure that
+              every mentee receives a thoughtful, personal experience with Rafiki.
             </p>
             <p className="text-slate-600 text-lg leading-relaxed font-normal">
               We believe in the power of human connection to change lives, and

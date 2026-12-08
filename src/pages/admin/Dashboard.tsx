@@ -193,9 +193,9 @@ const Dashboard = () => {
             onClick={() => navigate("/admin/mentors")}
           >
             <CardHeader>
-              <CardTitle>Manage Mentors</CardTitle>
+              <CardTitle>Rafiki’s Mentor Profile</CardTitle>
               <CardDescription>
-                View, edit, and manage mentor profiles
+                View and manage the profile for Rafiki, the sole mentor
               </CardDescription>
             </CardHeader>
           </Card>
