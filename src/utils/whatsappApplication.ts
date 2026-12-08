@@ -71,6 +71,12 @@ const formatValue = (value: string | number | string[] | undefined) => {
   if (typeof value === "number") {
     return `${value} ${value === 1 ? "year" : "years"}`;
   }
+  if (value === "small-group") {
+    return "Small Group (Up to 12 participants)";
+  }
+  if (value === "hybrid") {
+    return "Hybrid (One-on-one and small-group sessions, up to 12 participants)";
+  }
   return value
     .split("-")
     .map((part) => part.charAt(0).toUpperCase() + part.slice(1))

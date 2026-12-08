@@ -852,7 +852,7 @@ const SignUp = () => {
             </h1>
             
             <p className="text-base sm:text-xl text-slate-200 leading-relaxed font-normal max-w-2xl mx-auto">
-              Apply for direct, one-on-one guidance from Rafiki (Mr. Frank).
+              Choose tailored one-on-one guidance or small-group mentorship led by Rafiki (Mr. Frank), with up to 12 participants per group.
             </p>
           </div>
         </div>
@@ -892,7 +892,7 @@ const SignUp = () => {
                 </CardTitle>
                 <CardDescription className="text-slate-600 text-sm sm:text-base leading-relaxed mt-1">
                   {userType === "mentee"
-                    ? "Purpose: To help us understand which areas of growth and support matter most to you right now."
+                    ? "Tell us whether you prefer one-on-one guidance or a small group of up to 12 participants, and which areas of growth matter most to you."
                     : "Share your goals so Rafiki can tailor his guidance to your needs."}
                 </CardDescription>
               </CardHeader>

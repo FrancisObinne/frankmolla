@@ -747,6 +747,9 @@ const About = () => {
               <p>
                 Whether you’re an entrepreneur navigating uncertainty, a leader seeking to humanize your influence, or a professional preparing for legacy and retirement, this space offers mentorship rooted in:
               </p>
+              <p>
+                Rafiki (Mr. Frank), the sole mentor, offers tailored one-on-one guidance and small-group mentorship for teams or peer cohorts of up to 12 participants.
+              </p>
 
               <div className="grid sm:grid-cols-2 gap-4 pt-2">
                 {[

@@ -544,7 +544,12 @@ const Contact = () => {
                   {
                     question: "Who will mentor me?",
                     answer:
-                      "Rafiki (Mr. Frank), the founder and sole mentor, provides direct one-on-one guidance tailored to your goals.",
+                      "Rafiki (Mr. Frank) is the founder and sole mentor. He provides tailored one-on-one guidance and leads small-group mentorship for teams or peer groups of up to 12 participants.",
+                  },
+                  {
+                    question: "Can Rafiki mentor our team or peer group?",
+                    answer:
+                      "Yes. Rafiki can mentor teams, cohorts, or peer groups together, with a maximum of 12 participants in each small-group session.",
                   },
                 ].map((faq, index) => (
                   <Card key={index} className="border border-slate-200/90 bg-slate-50/70 rounded-[1.8rem] shadow-sm">

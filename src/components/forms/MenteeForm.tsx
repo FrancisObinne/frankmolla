@@ -310,7 +310,7 @@ export const MenteeForm = ({ onSubmit, isSubmitting }: MenteeFormProps) => {
                         <RadioGroupItem value="small-group" />
                       </FormControl>
                       <FormLabel className="font-normal cursor-pointer">
-                        Small group
+                        Small group (Up to 12 participants)
                       </FormLabel>
                     </FormItem>
                     <FormItem className="flex items-center space-x-3 space-y-0">
@@ -318,7 +318,7 @@ export const MenteeForm = ({ onSubmit, isSubmitting }: MenteeFormProps) => {
                         <RadioGroupItem value="hybrid" />
                       </FormControl>
                       <FormLabel className="font-normal cursor-pointer">
-                        Hybrid
+                        Hybrid (One-on-one and small-group sessions)
                       </FormLabel>
                     </FormItem>
                   </RadioGroup>

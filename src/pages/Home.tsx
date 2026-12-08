@@ -1005,11 +1005,15 @@ const homeTestimonials = [
 const homeFaqs = [
   {
     question: "What is Rafikiz Mentorship?",
-    answer: "Rafikiz Mentorship offers direct, one-on-one guidance from founder and sole mentor Rafiki (Mr. Frank), tailored to help you move forward.",
+    answer: "Rafiki (Mr. Frank), Rafikiz Mentorship’s sole mentor, offers tailored one-on-one guidance and small-group sessions for teams or peer cohorts of up to 12 people.",
   },
   {
     question: "How do I get started?",
     answer: "Complete the mentee application and share your goals, interests, and experience so Rafiki can understand the guidance you are looking for.",
+  },
+  {
+    question: "Can Rafiki mentor a team or small group?",
+    answer: "Yes. Rafiki leads small-group mentorship for teams, cohorts, or peer groups of up to 12 participants, as well as tailored one-on-one guidance.",
   },
   {
     question: "What can I talk about with Rafiki?",
@@ -1173,7 +1177,7 @@ const Home = () => {
             </h1>
             
             <p className="text-lg sm:text-xl text-slate-600 max-w-2xl leading-relaxed mx-auto lg:mx-0 font-normal">
-              Connect directly with Rafiki, who transforms ambition into excellence through structured, meaningful guidance.
+              Get tailored one-on-one guidance or small-group mentorship from Rafiki for up to 12 participants.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">
@@ -1277,8 +1281,8 @@ const Home = () => {
               },
               {
                 icon: Target,
-                title: "Tailored 1-on-1 Guidance",
-                description: "Receive dedicated, personalized mentorship directly from Rafiki, tailored to your specific leadership and career goals.",
+                title: "Tailored Mentorship",
+                description: "Choose one-on-one guidance or small-group mentorship led by Rafiki for up to 12 participants.",
                 badgeColor: "bg-primary/10 text-primary border-primary/20",
               },
               {
