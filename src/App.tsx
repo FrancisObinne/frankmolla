@@ -7,9 +7,7 @@ import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import ProtectedRoute from "./components/ProtectedRoute";
 import Home from "./pages/Home";
 import About from "./pages/About";
-import HowItWorks from "./pages/HowItWorks";
 import Programs from "./pages/Programs";
-import Testimonials from "./pages/Testimonials";
 import SignUp from "./pages/SignUp";
 import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
@@ -26,6 +24,7 @@ import Mentees from "./pages/admin/Mentees";
 import Pairings from "./pages/admin/Pairings";
 import AdminApplications from "./pages/AdminApplications";
 import ApplicationDetail from "./pages/ApplicationDetail";
+import { Navigate } from "react-router-dom";
 
 const queryClient = new QueryClient();
 
@@ -39,6 +38,21 @@ const ScrollToTop = () => {
   return null;
 };
 
+const PublicPageMeta = () => {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    const page = pathname === "/about" ? "About Rafiki" : pathname.startsWith("/program") ? "Programmes" : pathname === "/signup" || pathname === "/apply" ? "Apply" : pathname === "/contact" ? "Contact Rafiki" : "Home";
+    document.title = `Rafikiz Mentorship | ${page}`;
+    const description = 'Honest, experience-led mentorship from Frank "Rafiki" Molla, founder of Executive Connect. One-on-one, small groups of up to 12, and talks for teams. Apply today.';
+    let meta = document.querySelector('meta[name="description"]');
+    if (!meta) { meta = document.createElement("meta"); meta.setAttribute("name", "description"); document.head.appendChild(meta); }
+    meta.setAttribute("content", description);
+    document.querySelector('meta[property="og:title"]')?.setAttribute("content", document.title);
+    document.querySelector('meta[property="og:description"]')?.setAttribute("content", description);
+  }, [pathname]);
+  return null;
+};
+
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
@@ -46,14 +60,17 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <ScrollToTop />
+        <PublicPageMeta />
         <Provider store={store}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
-            <Route path="/how-it-works" element={<HowItWorks />} />
             <Route path="/programs" element={<Programs />} />
-            <Route path="/testimonials" element={<Testimonials />} />
+            <Route path="/programmes" element={<Programs />} />
+            <Route path="/how-it-works" element={<Navigate to="/programmes" replace />} />
+            <Route path="/testimonials" element={<Navigate to="/#testimonials" replace />} />
             <Route path="/signup" element={<SignUp />} />
+            <Route path="/apply" element={<SignUp />} />
             <Route path="/verify-email" element={<VerifyEmailPage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/contact" element={<Contact />} />

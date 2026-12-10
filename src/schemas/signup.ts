@@ -129,16 +129,17 @@ export const MenteeApplicationSchema = z.object({
     .min(2, "Full name must be at least 2 characters")
     .max(100),
   email: z.string().email("Invalid email address").max(255),
+  mobileNumber: z.string().min(5, "Mobile number is required").max(30),
   roleTitle: z.string().min(2, "Role/Title is required").max(100),
   organization: z.string().min(2, "Organization is required").max(100),
   regionOfOperation: z.string().min(2, "Region is required").max(100),
-  yearsInLeadership: z.number().min(0, "Must be 0 or greater").max(100),
+  yearsInLeadership: z.preprocess((value) => value === "" || value === undefined ? undefined : Number(value), z.number().min(0, "Must be 0 or greater").max(100)),
   areasOfInterest: z.array(z.string()).min(1, "Select at least one area"),
   otherArea: z.string().max(200).optional(),
   currentChallenge: z.string().max(1000).optional(),
   feelingStretched: z.string().max(1000).optional(),
   supportNeeded: z.string().max(1000).optional(),
-  mentorshipFormat: z.enum(["one-on-one", "small-group", "hybrid"], {
+  mentorshipFormat: z.enum(["one-on-one", "small-group", "hybrid", "talk-team"], {
     required_error: "Please select a mentorship format",
   }),
   cadence: z.enum(["weekly", "bi-weekly", "monthly"], {
@@ -147,6 +148,9 @@ export const MenteeApplicationSchema = z.object({
   delivery: z.enum(["virtual", "in-person", "flexible"], {
     required_error: "Please select a delivery method",
   }),
+  groupSize: z.string().optional(),
+  howDidYouHear: z.string().min(1, "Please select an option"),
+  consent: z.boolean().refine((value) => value, "Consent is required"),
 });
 
 // Now, we create a new, separate schema specifically for Mentors

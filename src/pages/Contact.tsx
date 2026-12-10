@@ -532,24 +532,24 @@ const Contact = () => {
 
                 {[
                   {
-                    question: "Is Rafikiz Mentorship free?",
+                    question: "How much does it cost?",
                     answer:
-                      "We offer both free and premium membership options. Basic mentorship connections are always free.",
+                      "Every programme is shaped around you, so cost is shared after you apply, during your free discovery call.",
                   },
                   {
                     question: "How long does mentorship last?",
                     answer:
-                      "Most mentorship relationships last 3-6 sessions, but the duration is flexible based on your goals and needs.",
+                      "One-on-one mentorship starts with 4 to 6 sessions, and we can continue from there. For small groups (up to 12) and larger team sessions, we agree the length on the discovery call, based on what your group needs most.",
                   },
                   {
-                    question: "Who will mentor me?",
+                    question: "How soon will I hear back?",
                     answer:
-                      "Rafiki (Mr. Frank) is the founder and sole mentor. He provides tailored one-on-one guidance and leads small-group mentorship for teams or peer groups of up to 12 participants.",
+                      "Straight away by email, and personally from me within 5 working days.",
                   },
                   {
-                    question: "Can Rafiki mentor our team or peer group?",
+                    question: "Is it confidential?",
                     answer:
-                      "Yes. Rafiki can mentor teams, cohorts, or peer groups together, with a maximum of 12 participants in each small-group session.",
+                      "Yes. What's said in a session stays in the session.",
                   },
                 ].map((faq, index) => (
                   <Card key={index} className="border border-slate-200/90 bg-slate-50/70 rounded-[1.8rem] shadow-sm">

@@ -154,17 +154,15 @@ export const useSignUp = (
       const applicantEmailData = {
         to: payload.email,
         message: {
-          subject: `Application Received - FrankMolla ${
-            type === "mentor" ? "Mentor" : "Mentorship"
-          }`,
-          html: `<p>Hi ${payload.fullName},</p><p>Thank you for submitting your application to become a ${type}. We will review it and be in touch soon.</p>`,
+          subject: `Application received | Rafikiz Mentorship`,
+          html: `<p>Hi ${payload.fullName},</p><p>Asante, Rafiki! Your application is in, and a confirmation is on its way. I read every application myself and will be in touch within 5 working days to set up a short discovery call.</p>`,
         },
       };
 
       const adminEmailData = {
         to: ADMIN_EMAIL,
         message: {
-          subject: `NEW ${type.toUpperCase()} Application: ${payload.fullName}`,
+          subject: `New Rafikiz Mentorship application: ${payload.fullName}`,
           html: `<p>A new <strong>${type}</strong> application has been submitted by ${payload.fullName} (${payload.email}). Please review it in the '${collectionName}' collection.</p>`,
         },
       };

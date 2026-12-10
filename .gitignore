@@ -24,3 +24,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+AGENTS.md
+WEBSITE_COPY_SPEC.md

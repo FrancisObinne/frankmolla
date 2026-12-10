@@ -4,8 +4,7 @@ export const BRAND_NAME = "RAFIKIZ MENTORSHIP";
 export const BRAND_TAGLINE = "Connect • Learn • Grow";
 export const WEBSITE_SOURCE_LABEL = "Rafikiz Mentorship Website";
 
-export const DEFAULT_WHATSAPP_NUMBER =
-  import.meta.env.VITE_WHATSAPP_RECIPIENT_PHONE || "254726777666";
+export const DEFAULT_WHATSAPP_NUMBER = "254726777666";
 
 export const buildWhatsAppUrl = (
   message: string,
@@ -77,6 +76,7 @@ const formatValue = (value: string | number | string[] | undefined) => {
   if (value === "hybrid") {
     return "Hybrid (One-on-one and small-group sessions, up to 12 participants)";
   }
+  if (value === "talk-team") return "Talk or team session (larger group)";
   return value
     .split("-")
     .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
@@ -101,10 +101,11 @@ export const createWhatsAppApplication = ({
     "*1. Grounding Information*",
     `*Full Name:* ${formatValue(values.fullName)}`,
     `*Email Address:* ${formatValue(values.email)}`,
+    `*Mobile number (with WhatsApp):* ${formatValue(values.mobileNumber)}`,
     `*Role / Title:* ${formatValue(values.roleTitle)}`,
     `*Organization:* ${formatValue(values.organization)}`,
     `*Region of Operation:* ${formatValue(values.regionOfOperation)}`,
-    `*Years in Leadership:* ${formatValue(values.yearsInLeadership)}`,
+    `*Years of experience:* ${formatValue(values.yearsInLeadership)}`,
     "",
     "*2. Areas of Mentorship Interest*",
     "*Selected Areas:*",
@@ -118,8 +119,11 @@ export const createWhatsAppApplication = ({
     "",
     "*4. Mentorship Preferences*",
     `*Mentorship Format:* ${formatValue(values.mentorshipFormat)}`,
+    `*Group size:* ${formatValue(values.groupSize)}`,
     `*Preferred Cadence:* ${formatValue(values.cadence)}`,
     `*Preferred Delivery:* ${formatValue(values.delivery)}`,
+    `*How did you hear about us?:* ${formatValue(values.howDidYouHear)}`,
+    `*Consent:* ${values.consent ? "Yes" : "No"}`,
     "",
     ...buildBrandedFooter(),
   ];
