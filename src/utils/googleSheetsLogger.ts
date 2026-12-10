@@ -16,6 +16,28 @@ type GoogleSheetsLogResult =
   | { status: "sent" }
   | { status: "failed" };
 
+const sanitizeWebhookUrl = (value: string): string | undefined => {
+  const unwrapped = value
+    .trim()
+    .replace(/^[\s"'`<([{]+|[\s"'`>)}\]]+$/g, "")
+    .trim();
+  const host = "script.google.com";
+  const hostIndex = unwrapped.toLowerCase().indexOf(host);
+  if (hostIndex < 0) return undefined;
+
+  const pathAndQuery = unwrapped.slice(hostIndex + host.length);
+  const normalizedPathAndQuery = `/${pathAndQuery.replace(/^\/+/, "")}`;
+
+  try {
+    const url = new URL(`https://${host}${normalizedPathAndQuery}`);
+    if (url.protocol !== "https:" || url.hostname !== host) return undefined;
+    if (!/^\/macros\/s\/[^/]+\/exec\/?$/.test(url.pathname)) return undefined;
+    return url.toString();
+  } catch {
+    return undefined;
+  }
+};
+
 const normalizeFields = (fields: object) =>
   Object.fromEntries(
     Object.entries(fields).flatMap(([key, value]) => {
@@ -31,8 +53,14 @@ const normalizeFields = (fields: object) =>
 export const logSubmissionToGoogleSheets = async (
   payload: GoogleSheetsSubmission,
 ): Promise<GoogleSheetsLogResult> => {
-  const webhookUrl = import.meta.env.VITE_GOOGLE_SHEETS_WEBHOOK_URL?.trim();
-  if (!webhookUrl) return { status: "skipped" };
+  const configuredWebhookUrl = import.meta.env.VITE_GOOGLE_SHEETS_WEBHOOK_URL?.trim();
+  if (!configuredWebhookUrl) return { status: "skipped" };
+
+  const webhookUrl = sanitizeWebhookUrl(configuredWebhookUrl);
+  if (!webhookUrl) {
+    console.warn("Google Sheets logging skipped because the webhook URL is invalid.");
+    return { status: "skipped" };
+  }
 
   const { type, fields } = payload;
   const normalizedFields = normalizeFields(fields);
@@ -51,8 +79,8 @@ export const logSubmissionToGoogleSheets = async (
       body: JSON.stringify(body),
     });
     return { status: "sent" };
-  } catch (error) {
-    console.warn("Google Sheets logging failed; continuing with form submission.", error);
+  } catch {
+    console.warn("Google Sheets logging failed; continuing with form submission.");
     return { status: "failed" };
   }
 };
