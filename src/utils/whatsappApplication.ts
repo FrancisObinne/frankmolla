@@ -6,13 +6,8 @@ export const WEBSITE_SOURCE_LABEL = "Rafikiz Mentorship Website";
 
 export const DEFAULT_WHATSAPP_NUMBER = "254726777666";
 
-export const buildWhatsAppUrl = (
-  message: string,
-  phoneNumber: string = DEFAULT_WHATSAPP_NUMBER
-) => {
-  const phone = phoneNumber.replace(/[+\s-]/g, "");
-  return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
-};
+export const buildWhatsAppUrl = (message: string) =>
+  `https://wa.me/${DEFAULT_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
 const formatTimestamp = () =>
   new Intl.DateTimeFormat(undefined, {
@@ -70,13 +65,15 @@ const formatValue = (value: string | number | string[] | undefined) => {
   if (typeof value === "number") {
     return `${value} ${value === 1 ? "year" : "years"}`;
   }
-  if (value === "small-group") {
-    return "Small Group (Up to 12 participants)";
-  }
-  if (value === "hybrid") {
-    return "Hybrid (One-on-one and small-group sessions, up to 12 participants)";
-  }
-  if (value === "talk-team") return "Talk or team session (larger group)";
+  const optionLabels: Record<string, string> = {
+    "one-on-one": "One-on-one",
+    "small-group": "Small group (up to 12)",
+    hybrid: "Hybrid",
+    "talk-team": "Talk or team session (larger group)",
+    "bi-weekly": "Bi-weekly",
+    "in-person": "In person",
+  };
+  if (optionLabels[value]) return optionLabels[value];
   return value
     .split("-")
     .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
@@ -90,11 +87,9 @@ const formatSelectedAreas = (values: string[]) =>
 
 export const createWhatsAppApplication = ({
   values,
-  recipientPhone = DEFAULT_WHATSAPP_NUMBER,
 }: {
   type: "mentee";
   values: MenteeFormValues;
-  recipientPhone?: string;
 }) => {
   const sections = [
     ...buildBrandedHeader("New Mentee Application"),
@@ -103,14 +98,13 @@ export const createWhatsAppApplication = ({
     `*Email Address:* ${formatValue(values.email)}`,
     `*Mobile number (with WhatsApp):* ${formatValue(values.mobileNumber)}`,
     `*Role / Title:* ${formatValue(values.roleTitle)}`,
-    `*Organization:* ${formatValue(values.organization)}`,
-    `*Region of Operation:* ${formatValue(values.regionOfOperation)}`,
+    `*Organisation:* ${formatValue(values.organization)}`,
+    `*Region:* ${formatValue(values.regionOfOperation)}`,
     `*Years of experience:* ${formatValue(values.yearsInLeadership)}`,
     "",
     "*2. Areas of Mentorship Interest*",
     "*Selected Areas:*",
     formatSelectedAreas(values.areasOfInterest),
-    `*Other Area:* ${formatValue(values.otherArea)}`,
     "",
     "*3. Self-Reflection*",
     `*Current Leadership Challenge:* ${formatValue(values.currentChallenge)}`,
@@ -118,10 +112,10 @@ export const createWhatsAppApplication = ({
     `*Support Needed:* ${formatValue(values.supportNeeded)}`,
     "",
     "*4. Mentorship Preferences*",
-    `*Mentorship Format:* ${formatValue(values.mentorshipFormat)}`,
+    `*Preferred format:* ${formatValue(values.mentorshipFormat)}`,
     `*Group size:* ${formatValue(values.groupSize)}`,
-    `*Preferred Cadence:* ${formatValue(values.cadence)}`,
-    `*Preferred Delivery:* ${formatValue(values.delivery)}`,
+    `*Preferred cadence:* ${formatValue(values.cadence)}`,
+    `*Preferred delivery:* ${formatValue(values.delivery)}`,
     `*How did you hear about us?:* ${formatValue(values.howDidYouHear)}`,
     `*Consent:* ${values.consent ? "Yes" : "No"}`,
     "",
@@ -131,6 +125,6 @@ export const createWhatsAppApplication = ({
   const message = sections.join("\n");
   return {
     message,
-    url: buildWhatsAppUrl(message, recipientPhone),
+    url: buildWhatsAppUrl(message),
   };
 };

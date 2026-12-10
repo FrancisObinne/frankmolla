@@ -111,7 +111,7 @@ All colors MUST be HSL.
 
     --radius: 0.75rem;
 
-    /* Custom tokens for FrankMolla */
+    /* Shared Rafikiz Mentorship color tokens */
     --hero-gradient-from: 352 100% 50%; /* Lighter Red */
     --hero-gradient-to: 0 0% 20%; /* Dark Grey */
 
@@ -156,7 +156,7 @@ All colors MUST be HSL.
     --input: 0 0% 25%;
     --ring: 352 100% 50%;
 
-    /* Custom tokens for FrankMolla */
+    /* Shared Rafikiz Mentorship color tokens */
     --hero-gradient-from: 352 100% 40%; /* Darker Red */
     --hero-gradient-to: 0 0% 15%; /* Dark background */
 

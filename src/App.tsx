@@ -11,8 +11,6 @@ import Programs from "./pages/Programs";
 import SignUp from "./pages/SignUp";
 import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
-import { Provider } from "react-redux";
-import { store } from "./store/store";
 import DashboardPage from "./pages/DashboardPage";
 import ProfilePage from "./pages/ProfilePage";
 import VerifyEmailPage from "./pages/VerifyEmailPage";
@@ -53,15 +51,13 @@ const PublicPageMeta = () => {
   return null;
 };
 
-const App = () => (
+export const AppContent = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
       <Toaster />
       <Sonner />
-      <BrowserRouter>
-        <ScrollToTop />
-        <PublicPageMeta />
-        <Provider store={store}>
+      <ScrollToTop />
+      <PublicPageMeta />
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
@@ -93,10 +89,10 @@ const App = () => (
             </Route>
             <Route path="*" element={<NotFound />} />
           </Routes>
-        </Provider>
-      </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
 );
+
+const App = () => <BrowserRouter><AppContent /></BrowserRouter>;
 
 export default App;

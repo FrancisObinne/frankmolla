@@ -27,3 +27,4 @@ dist-ssr
 
 AGENTS.md
 WEBSITE_COPY_SPEC.md
+.env

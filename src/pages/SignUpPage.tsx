@@ -1,7 +1,5 @@
-import React from "react";
+import { Navigate } from "react-router-dom";
 
-const SignUpPage = () => {
-  return <div>SignUpPage</div>;
-};
+const SignUpPage = () => <Navigate to="/signup" replace />;
 
 export default SignUpPage;

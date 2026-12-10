@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-import hero from "@/assets/hero-mentorship.jpg";
+import hero from "@/assets/gallery_16.jpg";
 import portrait from "@/assets/frank_molla_about_me.jpg";
 
 const Home = () => <div className="min-h-screen bg-white text-slate-800">
