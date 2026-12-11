@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { MenteeApplicationSchema, MenteeFormValues } from "@/schemas/signup";
@@ -7,8 +8,10 @@ import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 
 const areas=["Leading self: decision-making, emotional steadiness, personal clarity","Leading teams: culture, feedback, handling conflict","Leadership mindset: confidence, humility, strategic presence","Sales and influence: trust-building, storytelling, client relationships","Negotiation: dignified deal-making and hard conversations","Career growth and transitions: promotion, reinvention, legacy","Relationship building: networks, sponsorship and lasting partnerships"];
-export const MenteeForm=({onSubmit,isSubmitting}:{onSubmit:(values:MenteeFormValues)=>void;isSubmitting:boolean})=>{
- const {register,handleSubmit,watch,setValue,formState:{errors}}=useForm<MenteeFormValues>({resolver:zodResolver(MenteeApplicationSchema),defaultValues:{fullName:"",email:"",mobileNumber:"",roleTitle:"",organization:"",regionOfOperation:"",areasOfInterest:[],currentChallenge:"",feelingStretched:"",supportNeeded:"",mentorshipFormat:undefined,cadence:undefined,delivery:undefined,groupSize:"",consent:false}});
+export const MenteeForm=({onSubmit,isSubmitting,resetKey=0}:{onSubmit:(values:MenteeFormValues)=>void;isSubmitting:boolean;resetKey?:number})=>{
+ const defaults:Partial<MenteeFormValues>={fullName:"",email:"",mobileNumber:"",roleTitle:"",organization:"",regionOfOperation:"",yearsInLeadership:undefined,areasOfInterest:[],currentChallenge:"",feelingStretched:"",supportNeeded:"",mentorshipFormat:undefined,cadence:undefined,delivery:undefined,groupSize:"",howDidYouHear:undefined,consent:false};
+ const {register,handleSubmit,watch,setValue,reset,formState:{errors}}=useForm<MenteeFormValues>({resolver:zodResolver(MenteeApplicationSchema),defaultValues:defaults});
+ useEffect(()=>{if(resetKey>0)reset(defaults);},[resetKey,reset]);
  const selected=watch("areasOfInterest")||[]; const format=watch("mentorshipFormat");
  const field=(label:string,name:keyof MenteeFormValues,placeholder?:string,type="text")=><label className="block space-y-1.5" key={name}><span className="font-medium">{label}</span><Input type={type} placeholder={placeholder} {...register(name as never)} />{(errors as any)[name]&&<span className="text-sm text-red-600">{(errors as any)[name]?.message}</span>}</label>;
  return <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
