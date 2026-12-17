@@ -34,6 +34,31 @@ const server = await createServer({
 try {
   const { prerenderRoute } = await server.ssrLoadModule("/src/prerenderPages.tsx");
   const template = await readFile(path.join(dist, "index.html"), "utf8");
+  const manifest = JSON.parse(
+    await readFile(path.join(dist, ".vite", "manifest.json"), "utf8"),
+  );
+  const assetUrls = Object.entries(manifest)
+    .filter(([key, asset]) => key.startsWith("src/assets/") || asset.src?.startsWith("src/assets/"))
+    .filter(([, asset]) => asset.file)
+    .map(([key, asset]) => ({
+      source: (key.startsWith("src/assets/") ? key : asset.src).replace(/^\/+/, ""),
+      built: `/${asset.file.replace(/^\/+/, "")}`,
+    }));
+
+  const rewriteAssetUrls = (html) => {
+    for (const { source, built } of assetUrls) {
+      const escapedSource = source.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const sourcePattern = new RegExp(
+        `(?<![\\w/])/?${escapedSource}(?<suffix>[?#][^\\s\\\"']*)?`,
+        "g",
+      );
+      html = html.replace(sourcePattern, (_match, ...args) => {
+        const suffix = args.at(-1)?.suffix ?? "";
+        return `${built}${suffix}`;
+      });
+    }
+    return html;
+  };
 
   for (const { route, file, title } of routes) {
     let html = template.replace(/<title>.*?<\/title>/s, `<title>${title}</title>`);
@@ -41,6 +66,7 @@ try {
     html = setMetaContent(html, "og:title", title, true);
     html = setMetaContent(html, "og:description", description, true);
     html = html.replace('<div id="root"></div>', `<div id="root">${prerenderRoute(route)}</div>`);
+    html = rewriteAssetUrls(html);
 
     const target = path.join(dist, file);
     await mkdir(path.dirname(target), { recursive: true });
