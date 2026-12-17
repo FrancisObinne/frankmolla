@@ -23,6 +23,7 @@ import Pairings from "./pages/admin/Pairings";
 import AdminApplications from "./pages/AdminApplications";
 import ApplicationDetail from "./pages/ApplicationDetail";
 import { Navigate } from "react-router-dom";
+import aboutShareImage from "@/assets/cb58.jpg";
 
 const queryClient = new QueryClient();
 
@@ -47,6 +48,8 @@ const PublicPageMeta = () => {
     meta.setAttribute("content", description);
     document.querySelector('meta[property="og:title"]')?.setAttribute("content", document.title);
     document.querySelector('meta[property="og:description"]')?.setAttribute("content", description);
+    document.querySelector('meta[property="og:image"]')?.setAttribute("content", new URL(aboutShareImage, window.location.origin).href);
+    document.querySelector('meta[name="twitter:image"]')?.setAttribute("content", new URL(aboutShareImage, window.location.origin).href);
   }, [pathname]);
   return null;
 };
